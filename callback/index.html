@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="text-scale" content="scale" />
+    <meta
+      name="description"
+      content="Local OAuth 2.0 redirect helper for the Max PA Lab desktop workbench. Authorization parameters stay in the browser."
+    />
+    <title>OAuth Callback | Max PA Lab</title>
+    <meta property="og:title" content="Max PA Lab" />
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var mode = params.get("error") ? "error" : params.get("code") ? "code" : "ready";
+        document.documentElement.setAttribute("data-callback", mode);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/callback-1n93DyJ_.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/site-DCeIPd2U.js">
+    <link rel="stylesheet" crossorigin href="/assets/site-Jd8GQ3uK.css">
+  </head>
+  <body data-title-key="callbackTitle" data-desc-key="callbackDescription">
+    <a class="skip-link" href="#content" data-i18n="skip">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="wordmark" href="/">Max PA Lab</a>
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="/#overview" data-i18n="navOverview">Overview</a></li>
+            <li><a href="/#capabilities" data-i18n="navCapabilities">Capabilities</a></li>
+            <li><a href="/privacy" data-i18n="navPrivacy">Privacy</a></li>
+            <li><a href="/#contact" data-i18n="navContact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="lang-toggle" role="group" data-i18n-aria="langGroup" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="content" class="callback-shell" tabindex="-1">
+      <section class="panel" id="view-ready">
+        <p class="status-label" data-i18n="readyStatus">Ready</p>
+        <h1 data-i18n="readyTitle">OAuth Callback Endpoint Ready</h1>
+        <p class="lead" data-i18n="readyLead">
+          This endpoint receives OAuth authorization redirects for the desktop workbench. Open it from an authorization flow, or return to the overview.
+        </p>
+        <p class="actions">
+          <a href="/" data-i18n="backHome">Back to overview</a>
+        </p>
+      </section>
+
+      <section class="panel" id="view-code">
+        <p class="status-label is-ok" data-i18n="codeStatus">Received</p>
+        <h1 data-i18n="codeTitle">Authorization Code Received</h1>
+        <p class="lead" data-i18n="codeLead">
+          Copy the authorization code below and return it to the desktop workbench.
+        </p>
+        <div class="field">
+          <span class="field-label" id="code-label" data-i18n="codeLabel">Authorization code</span>
+          <code class="mono-box" id="auth-code" tabindex="0" aria-labelledby="code-label"></code>
+        </div>
+        <div class="field" id="state-row">
+          <span class="field-label" id="state-label" data-i18n="stateLabel">State</span>
+          <code class="mono-box" id="auth-state" tabindex="0" aria-labelledby="state-label"></code>
+        </div>
+        <div class="actions">
+          <button class="button" type="button" id="copy-code" data-i18n="copyCode">Copy Code</button>
+          <span class="copy-status" id="copy-status" role="status"></span>
+        </div>
+        <p class="notice" data-i18n="localNotice">
+          This code is processed strictly locally in the browser and is never sent to any external server.
+        </p>
+      </section>
+
+      <section class="panel" id="view-error">
+        <p class="status-label is-error" data-i18n="errorStatus">Error</p>
+        <h1 data-i18n="errorTitle">Authorization Error</h1>
+        <p class="lead" data-i18n="errorLead">
+          The authorization redirect returned an error. The details below were read from the address bar in this browser.
+        </p>
+        <div class="field">
+          <span class="field-label" id="error-label" data-i18n="errorCodeLabel">Error</span>
+          <code class="mono-box" id="auth-error" tabindex="0" aria-labelledby="error-label"></code>
+        </div>
+        <div class="field" id="error-desc-row">
+          <span class="field-label" id="error-desc-label" data-i18n="errorDescLabel">Description</span>
+          <code class="mono-box" id="auth-error-description" tabindex="0" aria-labelledby="error-desc-label"></code>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-note" data-i18n="footerCopy">© 2026 Max PA Lab</p>
+        <ul class="footer-links">
+          <li><a href="mailto:abler.zeng@gmail.com">abler.zeng@gmail.com</a></li>
+          <li><a href="/privacy" data-i18n="footerPrivacy">Privacy Policy</a></li>
+          <li><a href="/callback" data-i18n="footerCallback">OAuth callback</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
